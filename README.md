@@ -44,3 +44,7 @@ El servidor tiene que estar detrás de **HTTPS**: la versión release de la app 
 ## Seguridad
 
 Si encontrás un problema de seguridad, avisanos en privado desde la pestaña **Security › Report a vulnerability** del repositorio, en lugar de abrir un issue público.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Tomás Bastiani
