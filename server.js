@@ -5,6 +5,7 @@ require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 
 const API_KEY = process.env.GOOGLE_MAPS_API_KEY;
@@ -48,7 +49,9 @@ const PLACE_ID = /^[A-Za-z0-9_-]{10,300}$/;
 const PHOTO_NAME = /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/;
 
 const app = express();
-app.disable('x-powered-by');
+// Cabeceras de seguridad. CORP en cross-origin: la app (otro origen) carga
+// las fotos de /photo como <img>.
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
 // En un hosting (Render, Railway, Cloud Run…) la app está detrás de un proxy:
 // sin esto todos los pedidos parecen venir de la misma IP y el límite se
